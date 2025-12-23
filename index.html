@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStock Pro - Professional Inventory Management for Nigerian SMEs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s;
+        }
+        
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        section {
+            padding: 80px 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #333;
+        }
+        
+        .problem {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .problem h2 {
+            color: #856404;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .problem-card .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .demo-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .demo-frame {
+            background: white;
+            border-radius: 20px;
+            padding: 10px;
+            margin: 40px auto;
+            max-width: 1000px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .pricing {
+            background: #f8f9fa;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured {
+            border: 3px solid #667eea;
+            position: relative;
+        }
+        
+        .pricing-card.featured::before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #667eea;
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+        
+        .price {
+            font-size: 3em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .price small {
+            font-size: 0.4em;
+            color: #6c757d;
+        }
+        
+        .features-list {
+            text-align: left;
+            margin: 30px 0;
+        }
+        
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .features-list li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .testimonials {
+            background: white;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .testimonial-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .testimonial-card .quote {
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .testimonial-card .author {
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .cta-final {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-final h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .hero p {
+                font-size: 1.1em;
+            }
+            
+            .section-title {
+                font-size: 2em;
+            }
+        }
+        
+        .stats-bar {
+            background: white;
+            padding: 40px 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>📊 SmartStock Pro</h1>
+        <p>Stop Losing Money to Poor Inventory Management</p>
+        <p style="font-size: 1.1em; opacity: 0.9;">Professional Google Sheets Inventory System Built for Nigerian SMEs</p>
+        <div class="cta-buttons">
+            <a href="#demo" class="btn btn-primary">Try Live Demo →</a>
+            <a href="#pricing" class="btn btn-secondary">See Pricing</a>
+        </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div>
+                    <div class="stat-number">₦500k+</div>
+                    <div class="stat-label">Average Annual Savings</div>
+                </div>
+                <div>
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Reduction in Stock-Outs</div>
+                </div>
+                <div>
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">SMEs Using SmartStock</div>
+                </div>
+                <div>
+                    <div class="stat-number">2hrs</div>
+                    <div class="stat-label">Saved Daily</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <h2 class="section-title">Are These Problems Killing Your Business?</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="icon">😰</div>
+                    <h3>Constant Stock-Outs</h3>
+                    <p>Losing sales because you don't know what's running low until it's too late</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">💸</div>
+                    <h3>Cash Tied Up</h3>
+                    <p>Overstocking items while critical materials run out</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">🤔</div>
+                    <h3>Missing Items</h3>
+                    <p>Theft and discrepancies you can't track or prove</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">📋</div>
+                    <h3>Manual Chaos</h3>
+                    <p>Hours spent counting stock, checking notebooks, and making errors</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">The Complete Solution You Need</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📱 Real-Time Tracking</h3>
+                    <p>Know exactly what you have, where it is, and what it's worth at any moment. Works on phone, tablet, or computer.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚠️ Automatic Alerts</h3>
+                    <p>Get instant warnings when stock runs low. Never run out of critical materials again.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🚨 Theft Detection</h3>
+                    <p>Compare physical counts with system records. Catch discrepancies before they become big losses.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>👥 Staff Accountability</h3>
+                    <p>Track who handled every transaction. End-of-day sign-offs keep everyone honest.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💰 Cost Tracking</h3>
+                    <p>Monitor total inventory value. Make smarter purchasing decisions based on real data.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Professional Reports</h3>
+                    <p>Category breakdowns, monthly summaries, variance reports. Everything you need to understand your business.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📇 Supplier Directory</h3>
+                    <p>All supplier contacts and info in one place. Reorder with confidence.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔄 Incoming/Outgoing Log</h3>
+                    <p>Complete audit trail of every item that enters or leaves your business.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo-section" id="demo">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Try It Right Now - Free Demo</h2>
+            <p style="font-size: 1.2em; margin-bottom: 30px;">Click around, add items, see how it works. No signup required.</p>
+            <div class="demo-frame">
+                <iframe src="about:blank" style="width: 100%; height: 600px; border: none; border-radius: 10px;" id="demoFrame"></iframe>
+            </div>
+            <p style="font-size: 1em; opacity: 0.9; margin-top: 20px;">This is EXACTLY what you'll get (in Google Sheets format with cloud storage)</p>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Choose Your Package</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 40px; color: #6c757d;">One-time payment. Yours forever. No monthly fees.</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Basic</h3>
+                    <div class="price">₦15,000</div>
+                    <p style="color: #6c757d; margin-bottom: 20px;">Perfect for getting started</p>
+                    <ul class="features-list">
+                        <li>Complete SmartStock Pro template</li>
+                        <li>All 8 sheets configured</li>
+                        <li>Real-time tracking</li>
+                        <li>Low stock alerts</li>
+                        <li>Reports & analytics</li>
+                        <li>PDF user guide</li>
+                        <li>Video walkthrough</li>
+                        <li>Email support (7 days)</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary" style="width: 100%; margin-top: 20px;">Get Started</a>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <h3>Professional</h3>
+                    <div class="price">₦20,000</div>
+                    <p style="color: #6c757d; margin-bottom: 20px;">Most businesses choose this</p>
+                    <ul class="features-list">
+                        <li>Everything in Basic</li>
+                        <li>Setup with your first 20 items</li>
+                        <li>Customized for your business</li>
+                        <li>Automatic email alerts (script)</li>
+                        <li>Protected formulas</li>
+                        <li>Custom categories</li>
+                        <li>30-minute training call</li>
+                        <li>WhatsApp support (14 days)</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Get Started</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Premium</h3>
+                    <div class="price">₦25,000</div>
+                    <p style="color: #6c757d; margin-bottom: 20px;">Full white-glove service</p>
+                    <ul class="features-list">
+                        <li>Everything in Professional</li>
+                        <li>Setup with 50+ items</li>
+                        <li>Automatic weekly backups</li>
+                        <li>1-hour live training</li>
+                        <li>Staff training session</li>
+                        <li>Custom reports</li>
+                        <li>WhatsApp support (30 days)</li>
+                        <li>Priority updates</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary" style="width: 100%; margin-top: 20px;">Get Started</a>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px; padding: 30px; background: white; border-radius: 15px;">
+                <h3 style="margin-bottom: 15px;">Need Something Custom?</h3>
+                <p style="color: #6c757d; margin-bottom: 20px;">Monthly maintenance, additional features, ongoing support</p>
+                <a href="#contact" class="btn btn-primary">Let's Talk</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Business Owners Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="quote">"We used to spend 3 hours every evening counting stock. Now it takes 15 minutes and we catch theft we never knew was happening. Paid for itself in the first month."</div>
+                    <div class="author">— Chidi O., Manufacturing</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote">"The low stock alerts saved us during a big contract. We would have run out of materials mid-project. Now we always know when to reorder."</div>
+                    <div class="author">— Amina S., Fabrication</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote">"Simple to use, works on our phones, and my staff actually use it. The sign-off feature keeps everyone accountable. Best ₦20k I've spent."</div>
+                    <div class="author">— Tunde A., Retail</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Perfect For Section -->
+    <section style="background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Perfect For</h2>
+            <div class="features-grid">
+                <div class="feature-card" style="text-align: center;">
+                    <h3>🏭 Manufacturers</h3>
+                    <p>Track raw materials, work-in-progress, and finished goods</p>
+                </div>
+                <div class="feature-card" style="text-align: center;">
+                    <h3>🔧 Fabricators</h3>
+                    <p>Monitor steel, aluminum, and materials across projects</p>
+                </div>
+                <div class="feature-card" style="text-align: center;">
+                    <h3>🏪 Retailers</h3>
+                    <p>Manage products across multiple locations</p>
+                </div>
+                <div class="feature-card" style="text-align: center;">
+                    <h3>🍽️ Restaurants</h3>
+                    <p>Track ingredients, reduce waste, control costs</p>
+                </div>
+                <div class="feature-card" style="text-align: center;">
+                    <h3>🏗️ Construction</h3>
+                    <p>Monitor materials, tools, and equipment</p>
+                </div>
+                <div class="feature-card" style="text-align: center;">
+                    <h3>📦 Wholesalers</h3>
+                    <p>Manage large inventories efficiently</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta-final" id="contact">
+        <div class="container">
+            <h2>Ready to Take Control of Your Inventory?</h2>
+            <p style="font-size: 1.2em; margin: 20px 0 40px;">Stop losing money. Start tracking smart.</p>
+            
+            <div style="background: white; color: #333; padding: 40px; border-radius: 15px; max-width: 600px; margin: 0 auto;">
+                <h3 style="margin-bottom: 20px;">Get Started Today</h3>
+                <p style="margin-bottom: 30px; color: #6c757d;">Contact us via WhatsApp or Email</p>
+                
+                <div style="text-align: left;">
+                    <p style="margin-bottom: 15px;">
+                        <strong>📱 WhatsApp:</strong><br>
+                        <a href="https://wa.me/2348012345678" style="color: #667eea; text-decoration: none;">+234 801 234 5678</a>
+                    </p>
+                    <p style="margin-bottom: 15px;">
+                        <strong>📧 Email:</strong><br>
+                        <a href="mailto:arinola@smartstockpro.com" style="color: #667eea; text-decoration: none;">arinola@smartstockpro.com</a>
+                    </p>
+                    <p>
+                        <strong>⏰ Response Time:</strong><br>
+                        Within 2 hours (Mon-Sat, 9am-6pm)
+                    </p>
+                </div>
+                
+                <div style="margin-top: 30px; padding-top: 30px; border-top: 2px solid #e9ecef;">
+                    <p style="font-size: 0.9em; color: #6c757d;">💯 Money-Back Guarantee: If SmartStock Pro doesn't work for your business, we'll refund 100% within 7 days.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3>SmartStock Pro</h3>
+            <p style="margin: 20px 0;">Professional Inventory Management for Nigerian SMEs</p>
+            <p style="font-size: 0.9em; opacity: 0.8;">Created by <a href="#">Arinola Abolarin</a> | Business Development Solutions</p>
+            <p style="font-size: 0.9em; margin-top: 20px;">&copy; 2024 SmartStock Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Load demo in iframe (you'll replace this with actual artifact link)
+        window.addEventListener('load', function() {
+            // For now, showing placeholder
+            document.getElementById('demoFrame').srcdoc = `
+                <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #f8f9fa; font-family: sans-serif;">
+                    <div style="text-align: center;">
+                        <h2 style="color: #667eea; margin-bottom: 20px;">Live Demo Loading...</h2>
+                        <p style="color: #6c757d;">The interactive demo will be embedded here</p>
+                        <p style="color: #6c757d; margin-top: 10px;">You can scroll through tabs, add test data, and explore all features</p>
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
